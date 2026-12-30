@@ -4,6 +4,13 @@ import env from "./env.js";
 import { formatEasternDateTime } from "./formatEasternDateTime.js";
 
 const apiKey = env.HARDCOVER_API_KEY;
+const authorContributions = gql`
+    contributions(where: {contributor_role: {name: { _eq: "Author" }}}) {
+        author {
+            name
+        }
+    }
+`;
 
 const query = gql`
     query Me {
@@ -27,13 +34,10 @@ const query = gql`
                         url
                     }
                     title
-                    contributions(where: {contributor_role: {primary: { _eq: true } }}) {
-                        author {
-                            name
-                        }
-                    }
+                    ${authorContributions}
                     book {
                         slug
+                        ${authorContributions}
                     }
                 }  
             }
@@ -82,6 +86,10 @@ const updateBook = database.prepare(`
     progressPages = ?
     WHERE id = ?
 `);
+
+function getAuthorNames(contributions) {
+    return [...new Set(contributions.map(({ author }) => author?.name?.trim()).filter(Boolean))].join(', ');
+}
 
 export function fetchHardcover(onUpdate) {
     let hardcoverActivity = [];
@@ -132,7 +140,9 @@ export function fetchHardcover(onUpdate) {
             const status = book.user_book_status.status;
             const image = book.edition.image?.url ?? null;
             const title = book.edition.title;
-            const author = book.edition.contributions[0]?.author?.name ?? 'Unknown Author';
+            const author = getAuthorNames(book.edition.contributions)
+                || getAuthorNames(book.edition.book.contributions)
+                || 'Unknown Author';
             const url = `https://hardcover.app/books/${book.edition.book.slug}`;
 
             const first = book.user_book_reads[0];
