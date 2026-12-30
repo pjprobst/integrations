@@ -111,7 +111,7 @@ function WritingsPage() {
     }, [writings]);
 
     return (
-        <div className="site-shell" id="home">
+        <div className="site-shell listing-shell" id="home">
             <nav className="site-nav">
                 <div className="nav-links">
                     {navigation.map(([label, href]) => {
@@ -139,7 +139,7 @@ function WritingsPage() {
                     </button>
                 </div>
             </nav>
-            <main className="writings-page">
+            <main className="listing-page">
                 <h1>Writings</h1>
                 {error && <p className="page-message">{error}</p>}
                 <div className="writings-grid" ref={gridRef}>

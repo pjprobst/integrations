@@ -358,20 +358,32 @@ body.dark-mode .leetcode-activity .activity-icon {
   transform: scale(0.828156, 0.833984);
 }
 
-.videos-page {
-  width: min(90%, 1040px);
+.site-shell.listing-shell {
+  padding-inline: clamp(12px, calc((100vw - 1436px) / 2), 160px);
+}
+
+.listing-page {
+  --title-gap: 32px;
+  width: min(90%, 1200px);
   margin: 0 auto;
   padding: 16px 0 40px;
+}
+
+.listing-page > h1 {
+  margin: 0 0 var(--title-gap);
+  text-align: center;
+}
+
+.videos-page {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 32px 24px;
+  gap: var(--title-gap) 24px;
 }
 
 .videos-page > h1,
 .videos-page > .page-message {
   grid-column: 1 / -1;
   margin: 0;
-  text-align: center;
 }
 
 .entry-date {
@@ -386,17 +398,6 @@ body.dark-mode .leetcode-activity .activity-icon {
   aspect-ratio: 16 / 9;
   display: block;
   border: 0;
-}
-
-.writings-page {
-  width: min(90%, 1040px);
-  margin: 0 auto;
-  padding: 16px 0 40px;
-}
-
-.writings-page > h1 {
-  margin: 0 0 32px;
-  text-align: center;
 }
 
 .page-message {
@@ -437,21 +438,6 @@ body.dark-mode .leetcode-activity .activity-icon {
   margin-top: auto;
   padding-top: 4px;
   font-size: 0.875rem;
-}
-
-.projects-page {
-  width: min(94%, 1280px);
-  margin: 0 auto;
-  padding: 16px 0 40px;
-}
-
-.site-shell#projects {
-  padding-inline: clamp(12px, calc((100vw - 1436px) / 2), 160px);
-}
-
-.projects-page > h1 {
-  margin: 0 0 32px;
-  text-align: center;
 }
 
 .projects-message {
@@ -595,14 +581,13 @@ body.dark-mode .leetcode-activity .activity-icon {
 }
 
 .readings-page {
-  width: min(90%, 1040px);
-  margin: 0 auto;
-  padding: 16px 0 40px;
+  --status-heading-height: 1.25rem;
+  --status-heading-gap: 8px;
 }
 
-.readings-page > h1 {
-  margin: 0 0 32px;
-  text-align: center;
+/* The first status heading sits inside the title-to-card gap. */
+.readings-page > h1:has(+ .reading-section) {
+  margin-bottom: calc(var(--title-gap) - var(--status-heading-height) - var(--status-heading-gap));
 }
 
 .readings-message {
@@ -614,13 +599,14 @@ body.dark-mode .leetcode-activity .activity-icon {
 }
 
 .reading-section > h2 {
-  margin: 0 0 8px;
+  margin: 0 0 var(--status-heading-gap);
   font-size: 1.25rem;
+  line-height: var(--status-heading-height);
 }
 
 .book-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
   gap: 20px;
 }
 
@@ -680,11 +666,8 @@ body.dark-mode .leetcode-activity .activity-icon {
 }
 
 @media (max-width: 900px) {
-  .site-shell {
-    padding-inline: 16px;
-  }
-
-  .site-shell#projects {
+  .site-shell,
+  .site-shell.listing-shell {
     padding-inline: 16px;
   }
 
@@ -720,11 +703,8 @@ body.dark-mode .leetcode-activity .activity-icon {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .site-shell {
-    padding-inline: 12px;
-  }
-
-  .site-shell#projects {
+  .site-shell,
+  .site-shell.listing-shell {
     padding-inline: 12px;
   }
 

@@ -70,7 +70,7 @@ function ReadingsPage() {
     ];
 
     return (
-        <div className="site-shell" id="readings">
+        <div className="site-shell listing-shell" id="readings">
             <nav className="site-nav">
                 <div className="nav-links">
                     {navigation.map(([label, href]) => {
@@ -99,7 +99,7 @@ function ReadingsPage() {
                 </div>
             </nav>
 
-            <main className="readings-page">
+            <main className="listing-page readings-page">
                 <h1>Readings since 10.2026</h1>
 
                 {loading && <p className="readings-message">Loading readings...</p>}

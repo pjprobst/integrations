@@ -37,7 +37,7 @@ function ProjectsPage() {
     }, [selectedImage]);
 
     return (
-        <div className="site-shell" id="projects">
+        <div className="site-shell listing-shell" id="projects">
             <nav className="site-nav">
                 <div className="nav-links">
                     {navigation.map(([label, href]) => {
@@ -66,7 +66,7 @@ function ProjectsPage() {
                 </div>
             </nav>
 
-            <main className="projects-page">
+            <main className="listing-page">
                 <h1>Projects</h1>
 
                 {projects.length === 0 ? (

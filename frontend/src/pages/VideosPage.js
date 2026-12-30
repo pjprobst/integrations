@@ -29,9 +29,8 @@ const timeFormatter = new Intl.DateTimeFormat('en-US', {
 function formatPostedAt(postedAt) {
     const datetime = new Date(postedAt);
     const date = dateFormatter.format(datetime).replaceAll('/', '.');
-    const time = timeFormatter.format(datetime).replaceAll(' ', '').toLowerCase();
 
-    return `${date}, ${time} ET`;
+    return `Posted on ${date}`;
 }
 
 function VideosPage() {
@@ -56,7 +55,7 @@ function VideosPage() {
     }, []);
 
     return (
-        <div className="site-shell" id="home">
+        <div className="site-shell listing-shell" id="home">
             <nav className="site-nav">
                 <div className="nav-links">
                     {navigation.map(([label, href]) => {
@@ -84,17 +83,17 @@ function VideosPage() {
                     </button>
                 </div>
             </nav>
-            <main className="videos-page">
+            <main className="listing-page videos-page">
                 <h1>Videos</h1>
                 {error && <p className="page-message">{error}</p>}
                 {videos.map((video) => (
                     <article className="video-entry" key={video.id}>
-                        <p className="entry-date">{formatPostedAt(video.postedAt)}</p>
                         <iframe
                             title={video.title}
                             src={`https://www.youtube.com/embed/${video.id}`}
                             allowFullScreen
                         />
+                        <p className="entry-date">{formatPostedAt(video.postedAt)}</p>
                     </article>
                 ))}
             </main>
