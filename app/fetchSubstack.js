@@ -1,21 +1,14 @@
 import database from "./database.js";
 import { formatEasternDateTime } from "./formatEasternDateTime.js";
 
-const inDatabase = database.prepare(`
-    SELECT 1
-    FROM substack
-    WHERE url = ?
-    LIMIT 1
-`);
-
-const insertPost = database.prepare(`
-    INSERT INTO substack (
-    url,
-    title,
-    postedAt
-    )
-    VALUES
-    (?, ?, ?)
+const upsertPost = database.prepare(`
+    INSERT INTO substack (url, title, postedAt, subtitle, description)
+    VALUES (?, ?, ?, ?, ?)
+    ON CONFLICT(url) DO UPDATE SET
+        title = excluded.title,
+        postedAt = excluded.postedAt,
+        subtitle = excluded.subtitle,
+        description = excluded.description
 `);
 
 export function fetchSubstack(onUpdate) {
@@ -62,13 +55,14 @@ export function fetchSubstack(onUpdate) {
             const url = entry.canonical_url;
             const title = entry.title;
             const datetime = new Date(entry.post_date);
-            if (inDatabase.get(url) === undefined) {
-                insertPost.run(
-                    url,
-                    title,
-                    datetime.getTime()
-                );
-            }
+            const subtitle = entry.subtitle?.trim() || null;
+            const description = entry.description?.trim();
+            // Substack often mirrors the subtitle in the description field.
+            const preview = description && description !== subtitle
+                ? description
+                : entry.truncated_body_text?.trim() || null;
+
+            upsertPost.run(url, title, datetime.getTime(), subtitle, preview);
             if (!(substackActivity.some(x => x.url === url))) {
                 const { date, time } = formatEasternDateTime(datetime);
 

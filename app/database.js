@@ -36,8 +36,19 @@ database.exec(`
     CREATE TABLE IF NOT EXISTS substack (
         url TEXT PRIMARY KEY,
         title TEXT NOT NULL,
-        postedAt INTEGER NOT NULL
+        postedAt INTEGER NOT NULL,
+        subtitle TEXT,
+        description TEXT
     );
 `);
+
+const substackColumns = new Set(
+    database.prepare('PRAGMA table_info(substack)').all().map(({ name }) => name)
+);
+for (const column of ['subtitle', 'description']) {
+    if (!substackColumns.has(column)) {
+        database.exec(`ALTER TABLE substack ADD COLUMN ${column} TEXT`);
+    }
+}
 
 export default database;
