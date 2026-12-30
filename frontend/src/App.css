@@ -362,15 +362,16 @@ body.dark-mode .leetcode-activity .activity-icon {
   width: min(90%, 1040px);
   margin: 0 auto;
   padding: 16px 0 40px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px 24px;
 }
 
-.videos-page > h1 {
-  margin: 0 0 32px;
+.videos-page > h1,
+.videos-page > .page-message {
+  grid-column: 1 / -1;
+  margin: 0;
   text-align: center;
-}
-
-.video-entry {
-  margin-bottom: 36px;
 }
 
 .entry-date {
@@ -687,6 +688,10 @@ body.dark-mode .leetcode-activity .activity-icon {
 }
 
 @media (max-width: 620px) {
+  .videos-page {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .site-shell {
     padding-inline: 12px;
   }
