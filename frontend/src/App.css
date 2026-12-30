@@ -403,20 +403,40 @@ body.dark-mode .leetcode-activity .activity-icon {
   text-align: center;
 }
 
-.writing-entry {
-  margin-bottom: 36px;
+.writings-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
 }
 
-.substack-post-embed,
-.substack-post-embed iframe {
-  width: 100% !important;
-  max-width: none !important;
-  border-radius: 11px;
-  overflow: hidden;
+.writing-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  overflow-wrap: anywhere;
 }
 
-.substack-post-embed iframe {
-  border: 0;
+.writing-meta {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.writing-subtitle:not(:empty) {
+  padding-top: 4px;
+}
+
+.writing-description {
+  margin: 4px 0;
+  line-height: 1.5;
+}
+
+.writing-link {
+  align-self: flex-start;
+  margin-top: auto;
+  padding-top: 4px;
+  font-size: 0.875rem;
 }
 
 .projects-page {
@@ -448,6 +468,10 @@ body.dark-mode .leetcode-activity .activity-icon {
   display: grid;
   grid-template-columns: 150px minmax(0, 1fr);
   gap: 21px;
+}
+
+.project-card,
+.writing-card {
   padding: 10px;
   border: 1px solid var(--subtle-border);
 }
@@ -514,14 +538,16 @@ body.dark-mode .leetcode-activity .activity-icon {
   min-width: 0;
 }
 
-.project-card-header {
+.project-card-header,
+.writing-card-header {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
   gap: 16px;
 }
 
-.project-card h2 {
+.project-card h2,
+.writing-card h2 {
   margin: 0;
   font-size: 1rem;
   line-height: 1.3;
@@ -542,7 +568,8 @@ body.dark-mode .leetcode-activity .activity-icon {
   line-height: 1.4;
 }
 
-.project-status {
+.project-status,
+.writing-date {
   flex: 0 0 auto;
 }
 
@@ -688,7 +715,8 @@ body.dark-mode .leetcode-activity .activity-icon {
 }
 
 @media (max-width: 620px) {
-  .videos-page {
+  .videos-page,
+  .writings-grid {
     grid-template-columns: minmax(0, 1fr);
   }
 
