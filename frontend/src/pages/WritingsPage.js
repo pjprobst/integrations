@@ -18,10 +18,9 @@ const dateFormatter = new Intl.DateTimeFormat('en-US', {
     year: 'numeric'
 });
 
-function fitWritingRows(grid, writings) {
-    const cards = Array.from(grid.children, (card, index) => ({
+function alignWritingRows(grid) {
+    const cards = Array.from(grid.children, (card) => ({
         card,
-        index,
         title: card.querySelector('.writing-card-header'),
         subtitle: card.querySelector('.writing-subtitle'),
     }));
@@ -32,50 +31,34 @@ function fitWritingRows(grid, writings) {
     }
 
     const rows = new Map();
-    for (const { card, index, title, subtitle } of cards) {
+    for (const { card, title, subtitle } of cards) {
         const { top } = card.getBoundingClientRect();
         const row = rows.get(top) ?? [];
-        const description = writings[index].description;
         row.push({
-            index,
             title,
             subtitle,
             titleHeight: title.getBoundingClientRect().height,
             subtitleHeight: subtitle.getBoundingClientRect().height,
-            descriptionLength: Array.from(description ?? '').length,
         });
         rows.set(top, row);
     }
 
-    const limits = Array(cards.length).fill(Infinity);
     for (const row of rows.values()) {
         if (row.length < 2) continue;
 
         const titleHeight = Math.max(...row.map((entry) => entry.titleHeight));
         const subtitleHeight = Math.max(...row.map((entry) => entry.subtitleHeight));
-        const limit = Math.min(...row.map((entry) => entry.descriptionLength));
 
-        for (const { index, title, subtitle } of row) {
+        for (const { title, subtitle } of row) {
             title.style.minHeight = `${titleHeight}px`;
             subtitle.style.minHeight = `${subtitleHeight}px`;
-            limits[index] = limit;
         }
     }
-    return limits;
-}
-
-function truncateDescription(description, limit) {
-    if (!Number.isFinite(limit)) return description;
-    const characters = Array.from(description);
-    return characters.length > limit
-        ? `${characters.slice(0, limit - 1).join('').trimEnd()}…`
-        : description;
 }
 
 function WritingsPage() {
     const gridRef = useRef(null);
     const [writings, setWritings] = useState([]);
-    const [descriptionLimits, setDescriptionLimits] = useState([]);
     const [error, setError] = useState('');
     const { darkMode, themeWasToggled, toggleTheme } = useTheme();
     
@@ -97,14 +80,7 @@ function WritingsPage() {
 
     useLayoutEffect(() => {
         const grid = gridRef.current;
-        const fit = () => {
-            const limits = fitWritingRows(grid, writings);
-            setDescriptionLimits((previous) => (
-                previous.length === limits.length && previous.every((limit, index) => limit === limits[index])
-                    ? previous
-                    : limits
-            ));
-        };
+        const fit = () => alignWritingRows(grid);
         fit();
         window.addEventListener('resize', fit);
         return () => window.removeEventListener('resize', fit);
@@ -143,7 +119,7 @@ function WritingsPage() {
                 <h1>Writings</h1>
                 {error && <p className="page-message">{error}</p>}
                 <div className="writings-grid" ref={gridRef}>
-                    {writings.map((writing, index) => (
+                    {writings.map((writing) => (
                         <article className="writing-card" key={writing.url}>
                             <header>
                                 <div className="writing-card-header">
@@ -154,10 +130,8 @@ function WritingsPage() {
                                 </div>
                                 <p className="writing-meta writing-subtitle">{writing.subtitle}</p>
                             </header>
-                            {writing.description && descriptionLimits[index] !== 0 && (
-                                <p className="writing-description">
-                                    {truncateDescription(writing.description, descriptionLimits[index])}
-                                </p>
+                            {writing.description && (
+                                <p className="writing-description">{writing.description}</p>
                             )}
                             <a
                                 className="writing-link"
