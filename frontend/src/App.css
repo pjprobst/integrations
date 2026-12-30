@@ -130,13 +130,15 @@ a:active {
 }
 
 .intro-copy {
-  height: clamp(110px, 26vw, 170px);
+  min-height: clamp(110px, 26vw, 170px);
   display: flex;
   flex-direction: column;
+  justify-content: space-between;
+  gap: 4px;
 }
 
 .intro-copy h1 {
-  margin: 0 0 8px;
+  margin: 0 0 4px;
   font-size: clamp(1.6rem, 3vw, 2.5rem);
   font-weight: 400;
   line-height: 0.9;
@@ -144,7 +146,7 @@ a:active {
 }
 
 .intro-copy p {
-  margin: 0 0 4px;
+  margin: 0;
   font-size: 0.875rem;
   line-height: 1.5;
 }
@@ -157,8 +159,7 @@ a:active {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
-  gap: 8px 24px;
-  margin-top: auto;
+  gap: 8px 20px;
   font-size: 0.875rem;
   line-height: 1;
 }
@@ -710,11 +711,6 @@ body.dark-mode .leetcode-activity .activity-icon {
 
   .site-nav {
     font-size: 0.875rem;
-  }
-
-  .intro-copy {
-    height: auto;
-    min-height: clamp(110px, 26vw, 170px);
   }
 
   .intro-copy p,

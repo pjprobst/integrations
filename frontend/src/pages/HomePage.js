@@ -173,10 +173,10 @@ function HomePage() {
 
             <div className="intro-copy">
               <h1>Preston Probst</h1>
-              <p className="role">Software Engineering Intern at Character.ai</p>
+              <p className="role">Software Engineering Intern at Clair Health</p>
               <p>B.S. in Computer Science - Minor in Philosophy</p>
               <p>University of Pittsburgh - Class of 2028</p>
-              <p>Previously at Iris (YC F25), DME, and Ruddervirt</p>
+              <p>Previously at Character.AI and Iris (YC F25)</p>
 
               <div className="social-links">
                 <a href="/preston_j_probst_resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
@@ -185,6 +185,7 @@ function HomePage() {
                 </button>
                 <a href="https://github.com/pjprobst" target="_blank" rel="noopener noreferrer">GitHub</a>
                 <a href="https://www.linkedin.com/in/prestonpro" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a href="https://x.com/prestonprobst" target="_blank" rel="noopener noreferrer">X</a>
               </div>
             </div>
           </section>
@@ -194,10 +195,14 @@ function HomePage() {
               <span className="section-lead">About:</span> I started programming in 2020, learning Python from YouTube during the pandemic. Since then, I have focused on improving each day, and I look forward to seeing where it takes me.
             </p>
             <p>
-              <span className="section-lead">Currently:</span> I work as a software engineering intern on <a href="https://character.ai/" target="_blank" rel="noopener noreferrer">Character.ai</a>'s monetization team. At Pitt, I study computer science and philosophy and serve as the events coordinator for <a href="https://pittcsc.org/" target="_blank" rel="noopener noreferrer">PittCSC</a> and Pitt's <a href="https://www.meetup.com/aws-cloud-club-at-university-of-pittsburgh/" target="_blank" rel="noopener noreferrer">AWS Student Builder Group</a>. In my free time, I read, write, play strategy games, bike, and learn new programming concepts.
+              <span className="section-lead">Currently:</span> I work as a software engineering intern at <a href="https://wearclair.com/" target="_blank" rel="noopener noreferrer">Clair Health</a>, an a16z speedrun company developing a continuous, non-invasive hormone monitor for women. At Pitt, I study computer science and philosophy. I serve as events coordinator for both <a href="https://pittcsc.org/" target="_blank" rel="noopener noreferrer">PittCSC</a> and Pitt's <a href="https://www.meetup.com/aws-cloud-club-at-university-of-pittsburgh/" target="_blank" rel="noopener noreferrer">AWS Student Builder Group</a>, as vice president of Pitt's Claude Builder Club, and as a Google Student Ambassador. In my free time, I read, write, play strategy games, and create cool things.
             </p>
             <p className="previous-section">
               <span className="section-lead">Previously:</span>
+              <span className="previous-entry">
+                <span className="previous-role"><a href="https://character.ai/about" target="_blank" rel="noopener noreferrer">Character.AI</a> - Software Engineering Intern</span>
+                <span className="previous-description">Developed revenue-generating features across subscriptions, brand safety, and advertising.</span>
+              </span>
               <span className="previous-entry">
                 <span className="previous-role"><a href="https://textiris.com/" target="_blank" rel="noopener noreferrer">Iris (YC F25)</a> - Software Engineering Intern</span>
                 <span className="previous-description">Built an AI assistant mobile app, tool-calling agent evals, and custom MCP integrations.</span>
