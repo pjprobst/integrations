@@ -173,7 +173,6 @@ function HomePage() {
 
             <div className="intro-copy">
               <h1>Preston Probst</h1>
-              <p className="role">Software Engineering Intern at Clair Health</p>
               <p>B.S. in Computer Science - Minor in Philosophy</p>
               <p>University of Pittsburgh - Class of 2028</p>
               <p>Previously at Character.AI and Iris (YC F25)</p>
@@ -195,7 +194,7 @@ function HomePage() {
               <span className="section-lead">About:</span> I started programming in 2020, learning Python from YouTube during the pandemic. Since then, I have focused on improving each day, and I look forward to seeing where it takes me.
             </p>
             <p>
-              <span className="section-lead">Currently:</span> I work as a software engineering intern at <a href="https://wearclair.com/" target="_blank" rel="noopener noreferrer">Clair Health</a>, an a16z speedrun company developing a continuous, non-invasive hormone monitor for women. At Pitt, I study computer science and philosophy. I serve as events coordinator for both <a href="https://pittcsc.org/" target="_blank" rel="noopener noreferrer">PittCSC</a> and Pitt's <a href="https://www.meetup.com/aws-cloud-club-at-university-of-pittsburgh/" target="_blank" rel="noopener noreferrer">AWS Student Builder Group</a>, as vice president of Pitt's Claude Builder Club, and as a Google Student Ambassador. In my free time, I read, write, play strategy games, and create cool things.
+              <span className="section-lead">Currently:</span> I study computer science and philosophy at Pitt. I serve as events coordinator for both <a href="https://pittcsc.org/" target="_blank" rel="noopener noreferrer">PittCSC</a> and Pitt's <a href="https://www.meetup.com/aws-cloud-club-at-university-of-pittsburgh/" target="_blank" rel="noopener noreferrer">AWS Student Builder Group</a>, as vice president of Pitt's Claude Builder Club, and as a Google Student Ambassador. In my free time, I read, write, play strategy games, and create cool things.
             </p>
             <p className="previous-section">
               <span className="section-lead">Previously:</span>
